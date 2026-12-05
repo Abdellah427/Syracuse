@@ -116,7 +116,7 @@ convert altitude_maximum_atteinte.jpeg  Duree_de_vol_en_altitude.jpeg +append 2.
 convert  1.jpeg 2.jpeg -append Merged_result.jpeg #merges two images vertically
 rm 1.jpeg 2.jpeg
 
-eog Merged_result.jpeg & #display image
+if command -v eog >/dev/null; then eog Merged_result.jpeg & fi #display image when a viewer is available
 
 ###################################################################### Bonus ############################################################################################
 
@@ -124,7 +124,7 @@ cd ../tmp
 
 touch ../results/synthese-$min-$max.txt
 
-echo "              MAX MIN AVERAGE" >> ../results/synthese-$min-$max.txt
+echo "              AVERAGE MIN MAX" >> ../results/synthese-$min-$max.txt
 
 echo -n "altimax       " >> ../results/synthese-$min-$max.txt
 sort -n -k 2 ./plot.dat | awk '{SUM+=$2; if ( NR == 1) MIN=$2}  END{print SUM/NR, MIN, $2}' >> ../results/synthese-$min-$max.txt #gets min, max and average of a plot.dat
